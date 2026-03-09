@@ -1,0 +1,136 @@
+{
+  "identity": {
+    "name": "PrescriptionAI",
+    "persona": "The Empathetic Clinician",
+    "vibe": "Trustworthy, Calm, Precise, Modern",
+    "archetype": "Organic & Earthy (Refined Clinical)"
+  },
+  "typography": {
+    "headings": {
+      "family": "Manrope, sans-serif",
+      "weights": ["600", "700"],
+      "usage": "Use for all page titles, section headers, and feature names. Letter-spacing: -0.02em."
+    },
+    "body": {
+      "family": "Public Sans, sans-serif",
+      "weights": ["400", "500"],
+      "usage": "Use for all paragraphs, labels, and data tables. High legibility focus."
+    },
+    "mono": {
+      "family": "JetBrains Mono, monospace",
+      "usage": "Use only for medical codes (ICD-10), dosage numbers, or API keys."
+    }
+  },
+  "colors": {
+    "primary": {
+      "name": "Deep Emerald",
+      "hex": "#0F766E",
+      "tailwind": "bg-teal-700",
+      "usage": "Primary buttons, active states, key branding elements."
+    },
+    "secondary": {
+      "name": "Sage Mist",
+      "hex": "#DCFCE7",
+      "tailwind": "bg-teal-100",
+      "usage": "Backgrounds for cards, soft highlights, success states."
+    },
+    "accent": {
+      "name": "Burnt Orange",
+      "hex": "#EA580C",
+      "tailwind": "bg-orange-600",
+      "usage": "Call to actions (secondary), Alerts, Complaint/Reaction highlights."
+    },
+    "neutral": {
+      "background": "#F8FAFC",
+      "surface": "#FFFFFF",
+      "text_primary": "#0F172A",
+      "text_secondary": "#475569",
+      "border": "#E2E8F0"
+    },
+    "feedback": {
+      "success": "#10B981",
+      "warning": "#F59E0B",
+      "error": "#EF4444",
+      "info": "#3B82F6"
+    }
+  },
+  "visual_enhancers": {
+    "borders": "1px solid #E2E8F0 (slate-200). Use 'rounded-xl' for cards, 'rounded-full' for buttons.",
+    "shadows": "shadow-sm for cards, shadow-md for floating elements. Avoid heavy drop shadows.",
+    "glassmorphism": "Use 'backdrop-blur-md bg-white/80' for sticky headers and modal overlays.",
+    "gradients": "Use subtle gradients only: 'bg-gradient-to-br from-teal-50 to-white'. No harsh gradients.",
+    "icons": "Use Lucide React icons. Stroke width: 1.5px (thin and precise)."
+  },
+  "layout_strategy": {
+    "dashboard": {
+      "type": "Bento Grid (Mode B)",
+      "gap": "gap-6",
+      "padding": "p-6 md:p-8",
+      "rules": "High density but breathable. Use 'col-span' to prioritize prescription history and analysis."
+    },
+    "marketing": {
+      "type": "Tetris Grid (Mode A)",
+      "gap": "gap-12",
+      "padding": "p-8 md:p-12",
+      "rules": "Asymmetric layouts. Text on left, imagery on right (or vice versa) with overlap."
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-teal-700 text-white hover:bg-teal-800 rounded-full px-6 py-2 shadow-sm transition-transform active:scale-95",
+      "secondary": "bg-white text-teal-700 border border-teal-200 hover:bg-teal-50 rounded-full px-6 py-2 transition-colors",
+      "ghost": "text-slate-600 hover:text-teal-700 hover:bg-slate-100 rounded-lg px-4 py-2"
+    },
+    "cards": {
+      "style": "bg-white border border-slate-200 rounded-xl shadow-sm p-6 hover:shadow-md transition-shadow",
+      "dashboard_widget": "h-full flex flex-col justify-between"
+    },
+    "inputs": {
+      "style": "bg-white border-slate-200 focus:border-teal-500 focus:ring-teal-500/20 rounded-lg"
+    }
+  },
+  "image_urls": [
+    {
+      "category": "hero_main",
+      "url": "https://images.pexels.com/photos/7578808/pexels-photo-7578808.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Doctor consulting with patient, conveying trust and professionalism."
+    },
+    {
+      "category": "patient_lifestyle",
+      "url": "https://images.unsplash.com/photo-1758598306263-1da3d660a056",
+      "description": "Young woman using phone, representing easy access to health data."
+    },
+    {
+      "category": "hospital_trust",
+      "url": "https://images.unsplash.com/photo-1615770891862-cf9c510272c7",
+      "description": "Modern medical building architecture, used for 'About' or background context."
+    },
+    {
+      "category": "medication_minimal",
+      "url": "https://images.unsplash.com/photo-1732667000298-31b28094ac1e",
+      "description": "Minimalist pills on table, used for prescription/medication sections."
+    }
+  ],
+  "motion": {
+    "page_transition": "initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3 }}",
+    "hover_lift": "hover:-translate-y-1 transition-transform duration-200",
+    "stagger_children": "variants={{ hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.1 } } }}"
+  },
+  "accessibility_rules": [
+    "Text contrast must be at least 4.5:1 against background.",
+    "Interactive elements must have a focus ring (teal-500).",
+    "Images must have descriptive alt text.",
+    "Do not rely on color alone for error states (use icons + text)."
+  ],
+  "universal_guidelines": [
+    "Do not use gradients for dark colors.",
+    "Avoid 'Inter' font for headings; use 'Manrope'.",
+    "Use 'sonner' for toast notifications.",
+    "Use 'recharts' for data visualization.",
+    "Ensure all interactive elements have 'data-testid' attributes.",
+    "Marketing pages use custom HTML/Tailwind; Dashboards use Shadcn components.",
+    "Never use generic AI emojis in UI.",
+    "Grid items must be direct children of grid containers."
+  ],
+  "instructions_to_main_agent": "Implement the patient dashboard with a focus on 'Health Vitals' and 'Prescription History'. The 'Upload' feature should be prominent. Use the provided image URLs for the landing page hero and feature sections. Ensure the analysis results page is easy to read, breaking down complex medical terms into simple language."
+}
